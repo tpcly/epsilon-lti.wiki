@@ -71,7 +71,7 @@ With in the frontend directory `Epsilon.Host.Frontend` execute the following com
 
 
 ## 5. Adding Domain to database. 
-
+ Insert the following [data](https://gist.github.com/NealGeilen/c4ab25f106af667f53650f04196f717d) into the database. 
 
 
 
