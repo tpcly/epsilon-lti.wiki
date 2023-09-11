@@ -13,7 +13,7 @@
 
 ## 2. Add appsettings. 
 
-Add the following file to the `Epsilon.Host.WebApi` directory. 
+Add the following json to the `Epsilon.Host.WebApi` directory as `appsettings.json`
 
 `
 {
@@ -57,11 +57,20 @@ Add the following file to the `Epsilon.Host.WebApi` directory.
   }
 }
 `
+## 3. Configure `appsettings.json`
 
-## 2. Setup local SSL certs
+* Go to [Canvas profile page](https://fhict.instructure.com/profile/settings). Create a new access token. Fill in the given access token in `Canvas.Accesstoken`
+* Go to your personal course and look for the course ID in the url. Fill in the cource id at `Canvas.CourceId`
+* Go to [User id](https://fhict.instructure.com/api/v1/users/self) look for the `id` and fill it in at `Canvas.UserId`
+* For now, At `LTI.Canvas.ClientID` and `LTI.Canvas.ClientSecret` can be random strings. But cant be empty. 
+
+## 4. Setup local SSL certs
 
 With in the frontend directory `Epsilon.Host.Frontend` execute the following command while backend is running. 
 `pnpm run setup-ssl`
+
+
+## 5. Adding Domain to database. 
 
 
 
