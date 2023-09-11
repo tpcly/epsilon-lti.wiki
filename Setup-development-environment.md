@@ -15,7 +15,7 @@
 
 Add the following json to the `Epsilon.Host.WebApi` directory as `appsettings.json`
 
-`
+```json
 {
   "Serilog": {
     "Using": [
@@ -56,7 +56,7 @@ Add the following json to the `Epsilon.Host.WebApi` directory as `appsettings.js
     "Default": "server=localhost;port=3306;user=root;password=not_toor;database=epsilon"
   }
 }
-`
+```
 ## 3. Configure `appsettings.json`
 
 * Go to [Canvas profile page](https://fhict.instructure.com/profile/settings). Create a new access token. Fill in the given access token in `Canvas.Accesstoken`
