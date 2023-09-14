@@ -63,15 +63,27 @@ Add the following json to the `Epsilon.Host.WebApi` directory as `appsettings.js
 * Go to your personal course and look for the course ID in the url. Fill in the cource id at `Canvas.CourceId`
 * Go to [User id](https://fhict.instructure.com/api/v1/users/self) look for the `id` and fill it in at `Canvas.UserId`
 * For now, At `LTI.Canvas.ClientID` and `LTI.Canvas.ClientSecret` can be random strings. But cant be empty. 
-
-## 4. Setup local SSL certs
-
-With in the frontend directory `Epsilon.Host.Frontend` execute the following command while backend is running. 
-`pnpm run setup-ssl`
+* Change the connection string where needed
 
 
-## 5. Adding Domain to database. 
- Insert the following [data](https://gist.github.com/NealGeilen/c4ab25f106af667f53650f04196f717d) into the database. 
+## 4. Database
+* execute the command `dotnet ef database update --project Epsilon.Host.WebApi`
+* Insert the following [data](https://gist.github.com/NealGeilen/c4ab25f106af667f53650f04196f717d) into the database. 
+
+## 5. Frontend
+Within the `Epsilon.Host.Frontend` run the following commands.
+* `pnpm i` to install all needed packages, **DO NOT USE NPM**.
+* `pnpm run setup-ssl`
+
+In the generated file `.env.development.local` add the following line
+`VITE_EPSILON_API_ENDPOINT=https://localhost:7084`
+
+
+6. Finish
+Before starting to use the frontend, make sure that you have validated the API SSL certificates.
+This can be done to go to the [API](https://localhost:7084/swagger) in your browser and accept the certificates. 
+
+
 
 
 
