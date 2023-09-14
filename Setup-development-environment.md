@@ -79,7 +79,7 @@ In the generated file `.env.development.local` add the following line
 `VITE_EPSILON_API_ENDPOINT=https://localhost:7084`
 
 
-6. Finish
+## 6. Finish
 Before starting to use the frontend, make sure that you have validated the API SSL certificates.
 This can be done to go to the [API](https://localhost:7084/swagger) in your browser and accept the certificates. 
 
