@@ -76,7 +76,8 @@ Within the `Epsilon.Host.Frontend` run the following commands.
 * `pnpm run setup-ssl`
 
 In the generated file `.env.development.local` add the following line
-`VITE_EPSILON_API_ENDPOINT=https://localhost:7084`
+* `VITE_EPSILON_API_ENDPOINT=https://localhost:7084`
+* `VITE_USER_ID=` following your `USER_ID`
 
 
 ## 6. Finish
