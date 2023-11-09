@@ -17,52 +17,56 @@ Add the following json to the `Epsilon.Host.WebApi` directory as `appsettings.js
 
 ```json
 {
-  "Serilog": {
-    "Using": [
-      "Serilog.Sinks.Console"
-    ],
-    "MinimumLevel": {
-      "Default": "Debug"
+    "Serilog": {
+        "Using": [
+            "Serilog.Sinks.Console"
+        ],
+        "MinimumLevel": {
+            "Default": "Debug"
+        },
+        "WriteTo": [
+            {
+                "Name": "Console",
+                "Args": {
+                    "theme": "Serilog.Sinks.SystemConsole.Themes.AnsiConsoleTheme::Sixteen, Serilog.Sinks.Console",
+                    "outputTemplate": "[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}"
+                }
+            }
+        ]
     },
-    "WriteTo": [
-      {
-        "Name": "Console",
-        "Args": {
-          "theme": "Serilog.Sinks.SystemConsole.Themes.AnsiConsoleTheme::Sixteen, Serilog.Sinks.Console",
-          "outputTemplate": "[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}"
-        }
-      }
-    ]
-  },
-  "Canvas": {
-    "ApiUrl": "https://fhict.instructure.com/api/",
-    "CourseId": 0,
-    "UserId": 0,
-    "AccessToken": ""
-  },
-  "Lti": {
-    "TargetUri": "https://localhost:5173",
-    "RedirectUri": "https://localhost:7084/lti/oidc/callback",
-    "Jwk": "",
     "Canvas": {
-      "ClientId": "",
-      "ApiUrl": "https://fhict.instructure.com/api/",
-      "ClientSecret": "",
-      "AuthorizationEndpoint": "http://canvas.docker/login/oauth2/auth",
-      "TokenEndpoint": "http://canvas.docker/login/oauth2/token"
+        "ApiUrl": "https://fhict.instructure.com/api/",
+        "OverrideCourseId": 0,
+        "OverrideUserId": 0,
+        "AccessToken": "2464~"
+    },
+    "Lti": {
+        "TargetUri": "https://localhost:3000",
+        "Platforms": [
+            {
+                "Id": "",
+                "Name": "Epsilon",
+                "Issuer": "https://canvas.instructure.com",
+                "ClientId": "",
+                "ClientSecret": "",
+                "AccessTokenUrl": "https://canvas-dev.deltafhict.nl/login/oauth2/token",
+                "AuthorizeUrl": "https://canvas-dev.deltafhict.nl/api/lti/authorize",
+                "JwkSetUrl": "https://canvas-dev.deltafhict.nl/api/lti/security/jwks",
+                "KeyId": "2018-05-18T22:33:20Z"
+            }
+        ],
+        "Jwk": ""
+    },
+    "ConnectionStrings": {
+        "Default": "server=localhost;port=3306;user=root;password=not_toor;database=epsilon"
     }
-  },
-  "ConnectionStrings": {
-    "Default": "server=localhost;port=3306;user=root;password=not_toor;database=epsilon"
-  }
 }
 ```
 ## 3. Configure `appsettings.json`
 
 * Go to [Canvas profile page](https://fhict.instructure.com/profile/settings). Create a new access token. Fill in the given access token in `Canvas.Accesstoken`
-* Go to your personal course and look for the course ID in the url. Fill in the cource id at `Canvas.CourceId`
-* Go to [User id](https://fhict.instructure.com/api/v1/users/self) look for the `id` and fill it in at `Canvas.UserId`
-* For now, At `LTI.Canvas.ClientID` and `LTI.Canvas.ClientSecret` can be random strings. But cant be empty. 
+* Go to your personal course and look for the course ID in the url. Fill in the cource id at `Canvas.OverrideCourceId`
+* Go to [User id](https://fhict.instructure.com/api/v1/users/self) look for the `id` and fill it in at `Canvas.OverrideUserId`
 * Change the connection string where needed
 
 
@@ -73,11 +77,10 @@ Add the following json to the `Epsilon.Host.WebApi` directory as `appsettings.js
 ## 5. Frontend
 Within the `Epsilon.Host.Frontend` run the following commands.
 * `pnpm i` to install all needed packages, **DO NOT USE NPM**.
-* `pnpm run setup-ssl`
 
-In the generated file `.env.development.local` add the following line
-* `VITE_EPSILON_API_ENDPOINT=https://localhost:7084`
-* `VITE_USER_ID=` following your `USER_ID`
+Create a file `.env` in the `Epsilon.Host.Frontend` directory add the following line
+* `NUXT_API_ENDPOINT=https://localhost:7084`
+* `NUXT_REDIRECT_URI=https://localhost:3000`
 
 
 ## 6. Finish
